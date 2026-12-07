@@ -58,6 +58,10 @@
   progress{accent-color:var(--accent)}
   blockquote{background:var(--tint);border-color:var(--accent)}
   a{color:var(--accent)}
+  .access-form{display:grid;gap:12px;max-width:320px}
+  .access-form input{font:inherit;padding:12px 14px;border:1px solid #ded0ea;border-radius:14px;color:inherit;background:#fff}
+  .access-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .access-error{color:#9a315b;margin:0}
 </style>
 <main>
   <article id="screen"></article>
@@ -259,6 +263,36 @@ function score(response) {
   return scores[quirkType] === top ? quirkType : regular.find(type => scores[type] === top);
 }
 
+const accessCode = "4201";
+
+function showAccess() {
+  show(`<h1 tabindex="-1">输入验证码</h1>
+    <p>请输入 4 位验证码，解锁恋爱零食测试。</p>
+    <form class="access-form" id="access-form">
+      <label for="access-code">验证码</label>
+      <input id="access-code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required aria-describedby="access-error">
+      <button class="primary" type="submit">验证并进入</button>
+      <p class="access-error" id="access-error" role="alert"></p>
+    </form>`, false);
+  const form = screen.querySelector("#access-form");
+  const input = screen.querySelector("#access-code");
+  const error = screen.querySelector("#access-error");
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (input.value.trim() === accessCode) {
+      home();
+      return;
+    }
+    error.textContent = "验证码不正确，请重新输入。";
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+  };
+  input.oninput = () => {
+    error.textContent = "";
+    input.removeAttribute("aria-invalid");
+  };
+}
+
 function show(markup, moveFocus = true) {
   screen.innerHTML = markup;
   if (moveFocus) screen.querySelector("h1, h2").focus();
@@ -377,6 +411,6 @@ function exportCard(type) {
   }
 }
 
-home(false);
+showAccess();
 </script>
 </html>
