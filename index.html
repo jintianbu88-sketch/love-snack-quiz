@@ -324,7 +324,10 @@ function showResult() {
     <div class="actions"><button id="restart">再测一次</button><button class="primary" id="save">生成分享图</button></div>
     <div id="export" aria-live="polite"></div>`);
   renderArtwork([type]);
-  screen.querySelector("#restart").onclick = () => home();
+  screen.querySelector("#restart").onclick = () => {
+    home(false);
+    window.scrollTo(0, 0);
+  };
   screen.querySelector("#save").onclick = () => exportCard(type);
 }
 
@@ -367,11 +370,8 @@ function exportCard(type) {
     ctx.font = '26px sans-serif';
     ctx.fillText("你是哪种恋爱零食？", 480, 1010);
     const url = canvas.toDataURL("image/png");
-    target.innerHTML = `<img class="preview" alt="${name}分享图"><p class="note">手机上也可以长按图片保存。</p><a>下载 PNG</a>`;
+    target.innerHTML = `<img class="preview" alt="${name}分享图"><p class="note">长按图片可保存。</p>`;
     target.querySelector("img").src = url;
-    const link = target.querySelector("a");
-    link.href = url;
-    link.download = name + ".png";
   } catch {
     target.textContent = "这次没能生成图片，可以重试，也可以直接截取结果。";
   }
