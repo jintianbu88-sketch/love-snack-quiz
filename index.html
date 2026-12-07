@@ -259,18 +259,18 @@ function score(response) {
   return scores[quirkType] === top ? quirkType : regular.find(type => scores[type] === top);
 }
 
-function show(markup) {
+function show(markup, moveFocus = true) {
   screen.innerHTML = markup;
-  screen.querySelector("h1, h2").focus();
+  if (moveFocus) screen.querySelector("h1, h2").focus();
 }
 
-function home() {
+function home(moveFocus = true) {
   screen.removeAttribute("style");
   show(`<div class="hero cover-hero"><canvas width="960" height="444" role="img" aria-label="焦糖爆米花、慢烤栗子、夹心软糖、海盐苏打饼和奶皮子酸奶"></canvas></div>
     <h1 class="cover-title" tabindex="-1">你是哪种<span>恋爱零食</span>？</h1>
     <p class="cover-intro">有的人把爱说出口，有的人默默记得你爱吃什么。看看你在恋爱中是什么口味，顺便发现一个在恋爱中可能你自己都不知道的小问题</p>
     <p class="note cover-meta">8 道情境题 · 凭第一反应选</p>
-    <button class="primary" id="start">开始测试</button>`);
+    <button class="primary" id="start">开始测试</button>`, moveFocus);
   renderArtwork([0,1,2,3,4]);
   document.querySelector("#start").onclick = () => {
     index = 0;
@@ -324,7 +324,7 @@ function showResult() {
     <div class="actions"><button id="restart">再测一次</button><button class="primary" id="save">生成分享图</button></div>
     <div id="export" aria-live="polite"></div>`);
   renderArtwork([type]);
-  screen.querySelector("#restart").onclick = home;
+  screen.querySelector("#restart").onclick = () => home();
   screen.querySelector("#save").onclick = () => exportCard(type);
 }
 
@@ -377,6 +377,6 @@ function exportCard(type) {
   }
 }
 
-home();
+home(false);
 </script>
 </html>
